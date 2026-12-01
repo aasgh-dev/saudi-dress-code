@@ -21,7 +21,7 @@ NAMES = ["thobe", "ghutra", "igal"]
 
 p = argparse.ArgumentParser()
 p.add_argument("--source", required=True, help="image path, folder path, or camera")
-p.add_argument("--weights", default=os.path.join(HERE, "models", "trial_best.pt"))
+p.add_argument("--weights", default=os.path.join(HERE, "models", "merged_best.pt"))
 p.add_argument("--yolo", default=os.path.join(HERE, "yolov8n.pt"))
 p.add_argument("--out", default=os.path.join(HERE, "results", "try"))
 p.add_argument("--threshold", type=float, default=0.5)

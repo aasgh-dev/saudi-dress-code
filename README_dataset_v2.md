@@ -1,32 +1,28 @@
-# Dataset v2 and training pipeline
+# Saudi dress code model
 
-Multi-label classifier for `[thobe, ghutra, igal]` on YOLOv8n person crops (EfficientNet-B0).
+Detects people with YOLOv8n, then checks each person for `[thobe, ghutra, igal]` (EfficientNet-B0 classifier).
 
 ## Setup (Anaconda Prompt)
 
 ```
 conda env create -p .\env -f environment.yml
 conda activate .\env
-python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 ```
 
-## Try the model
+## Run
 
 ```
-python try_model.py --source photo.jpg --weights models\merged_best.pt
-python try_model.py --source camera --weights models\merged_best.pt
+python try_model.py --source photo.jpg
+python try_model.py --source my_photos_folder
+python try_model.py --source camera
 ```
 
-## Retrain
+Annotated images are saved to `results\try\`. Press `q` to close the camera.
+Options: `--conf` (person detection, default 0.35), `--threshold` (item present, default 0.5).
 
-```
-python train_merged.py
-```
+## Files
 
-Uses `data/dataset_merged` (1,076 crops: train 758, val 213, test 105). The `test` split has not been evaluated yet.
-Results of the last run are in `models/merged_val_results.json`.
-
-## Notes
-
-- `clean_*.py`, `merge_dataset.py` and `collect_*.py` rebuild the dataset from raw folders that are not in this branch.
-- `models/trial_best.pt` is the first trial on the original images only.
+- `try_model.py` runs the model
+- `models/merged_best.pt` is the trained classifier
+- `yolov8n.pt` is the person detector
+- `environment.yml` lists the packages
